@@ -9,7 +9,7 @@ export default function SearchBox({ updateInfo }) {
 
     async function getWeatherInfo() {
         const response = await fetch(
-            `http://localhost:5000/api/weather?city=${encodeURIComponent(city)}`
+            `https://weather-app-19u5.onrender.com/api/weather?city=${encodeURIComponent(city)}`
         );
 
         const jsonResponse = await response.json();
