@@ -25,13 +25,13 @@ export default function InfoBox({ info }) {
                         <Typography gutterBottom variant="h5" component="div">
                             {info.city}
                             &nbsp;
-                            {info.humidity > 80 ? <ThunderstormIcon/> : info.temp > 15 ? <SunnyIcon/> : <AcUnitIcon/>}
+                            {info.humidity > 80 ? <ThunderstormIcon /> : info.temp > 15 ? <SunnyIcon /> : <AcUnitIcon />}
                         </Typography>
                         <Typography variant="body2" sx={{ color: 'text.secondary' }} component={"span"}>
                             <p>Temperature = {info.temp}&deg;C</p>
                             <p>Humidity = {info.humidity}</p>
-                            <p>Min Temp={info.tempMin}&deg;C</p>
-                            <p>Max Temp={info.tempMax}&deg;C</p>
+                            <p>Min Temp = {info.tempMin}&deg;C</p>
+                            <p>Max Temp = {info.tempMax}&deg;C</p>
                             <p>The weather can be described as <i>{info.weather}</i> and feels like {info.feelsLike}&deg;C</p>
                         </Typography>
                     </CardContent>

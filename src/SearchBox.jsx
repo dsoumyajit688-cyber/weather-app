@@ -6,40 +6,46 @@ import { useState } from 'react';
 export default function SearchBox({ updateInfo }) {
     const [city, setCity] = useState("");
     const [error, setError] = useState(false);
-    const API_URL = "https://api.openweathermap.org/data/2.5/weather";
-    const API_KEY = "2fc53602023e9107332603f9c3e41440";
 
     async function getWeatherInfo() {
-        try {
-            let response = await fetch(`${API_URL}?q=${city}&appid=${API_KEY}&units=metric`);
-            let jsonResponse = await response.json();
-            let result = {
-                city: city,
-                temp: jsonResponse.main.temp,
-                tempMin: jsonResponse.main.temp_min,
-                tempMax: jsonResponse.main.temp_max,
-                humidity: jsonResponse.main.humidity,
-                feelsLike: jsonResponse.main.feels_like,
-                weather: jsonResponse.weather[0].description,
-            };
-            console.log(result);
-            return result;
-        } catch (error) {
-            throw error;
+        const response = await fetch(
+            `http://localhost:5000/api/weather?city=${encodeURIComponent(city)}`
+        );
+
+        const jsonResponse = await response.json();
+
+        if (!response.ok) {
+            throw new Error(jsonResponse.message || "Weather not found");
         }
+
+        let result = {
+            city: city.trim(),
+            temp: jsonResponse.main.temp,
+            tempMin: jsonResponse.main.temp_min,
+            tempMax: jsonResponse.main.temp_max,
+            humidity: jsonResponse.main.humidity,
+            feelsLike: jsonResponse.main.feels_like,
+            weather: jsonResponse.weather[0].description,
+        };
+
+        return result;
     }
 
     function handleChange(event) {
         setCity(event.target.value);
+        setError(false);
     }
 
     async function handleSubmit(event) {
+        event.preventDefault();
+
         try {
-            event.preventDefault();
-            console.log(city);
-            setCity("");
             let newInfo = await getWeatherInfo();
+
             updateInfo(newInfo);
+            setError(false);
+            setCity("");
+
         } catch (error) {
             setError(true);
         }
@@ -48,11 +54,27 @@ export default function SearchBox({ updateInfo }) {
     return (
         <div className='searchBox'>
             <form onSubmit={handleSubmit}>
-                <TextField id="city" label="City Name" variant="outlined" value={city} onChange={handleChange} required />
-                <br></br>
-                <br></br>
-                <Button variant="contained" type='submit'>Serach</Button>
-                {error && <p style={{ color: "red" }}>No such place exists!</p>}
+                <TextField
+                    id="city"
+                    label="City Name"
+                    variant="outlined"
+                    value={city}
+                    onChange={handleChange}
+                    required
+                />
+
+                <br />
+                <br />
+
+                <Button variant="contained" type="submit">
+                    Search
+                </Button>
+
+                {error && (
+                    <p style={{ color: "red" }}>
+                        No such place exists!
+                    </p>
+                )}
             </form>
         </div>
     );
