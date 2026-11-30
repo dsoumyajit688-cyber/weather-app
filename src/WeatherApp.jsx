@@ -45,7 +45,8 @@ export default function WeatherApp() {
                     });
 
                 } catch (err) {
-                    setError("Unable to fetch your location's weather.");
+                    console.error("GPS Weather Error:", err);
+                    setError(err.message || "Unable to fetch your location's weather.");
                 } finally {
                     setLoading(false);
                 }
