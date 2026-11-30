@@ -10,41 +10,37 @@ app.use(express.json());
 
 const API_KEY = process.env.WEATHER_API_KEY;
 
-app.get("/api/weather", async (req, res) => {
+
+app.get("/api/weather/location", async (req, res) => {
     try {
-        const city = req.query.city?.trim();
+        const { lat, lon } = req.query;
 
-        if (!city) {
+        if (lat === undefined || lon === undefined) {
             return res.status(400).json({
-                message: "Please enter a city name"
+                message: "Latitude and longitude are required"
             });
         }
 
-        const geoResponse = await axios.get(
-            "https://api.openweathermap.org/geo/1.0/direct",
-            {
-                params: {
-                    q: `${city},IN`,
-                    limit: 1,
-                    appid: API_KEY
-                }
-            }
-        );
+        const latitude = Number(lat);
+        const longitude = Number(lon);
 
-        if (geoResponse.data.length === 0) {
-            return res.status(404).json({
-                message: "No such place exists!"
+        if (
+            !Number.isFinite(latitude) ||
+            !Number.isFinite(longitude) ||
+            latitude < -90 || latitude > 90 ||
+            longitude < -180 || longitude > 180
+        ) {
+            return res.status(400).json({
+                message: "Invalid coordinates"
             });
         }
-
-        const { lat, lon } = geoResponse.data[0];
 
         const weatherResponse = await axios.get(
             "https://api.openweathermap.org/data/2.5/weather",
             {
                 params: {
-                    lat,
-                    lon,
+                    lat: latitude,
+                    lon: longitude,
                     appid: API_KEY,
                     units: "metric"
                 }
@@ -57,7 +53,7 @@ app.get("/api/weather", async (req, res) => {
         console.error(error.response?.data || error.message);
 
         res.status(500).json({
-            message: "Unable to fetch weather data"
+            message: "Unable to fetch location weather"
         });
     }
 });
