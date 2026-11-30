@@ -35,7 +35,7 @@ export default function WeatherApp() {
                     }
 
                     updateInfo({
-                        city: data.name,
+                        city: data.name.normalize("NFD").replace(/[\u0300-\u036f]/g, ""),
                         temp: data.main.temp,
                         tempMin: data.main.temp_min,
                         tempMax: data.main.temp_max,
