@@ -19,6 +19,37 @@ A responsive weather application built using **React.js, Material UI, Node.js, a
 - **HTTP Requests:** Axios / Fetch
 - **Deployment:** Vercel (Frontend), Render (Backend)
 
+## 📁 Project Structure
+
+```text
+weather-app/
+│
+├── Backend/
+│   ├── server.js
+│   ├── package.json
+│   ├── package-lock.json
+│   └── .env
+│
+├── public/
+│
+├── src/
+│   ├── App.jsx
+│   ├── WeatherApp.jsx
+│   ├── SearchBox.jsx
+│   ├── InfoBox.jsx
+│   ├── SearchBox.css
+│   ├── InfoBox.css
+│   └── main.jsx
+│
+├── .gitignore
+├── index.html
+├── eslint.config.js
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+```
+
 ## ⚙️ Installation & Setup
 
 1. Clone the repository:
@@ -71,6 +102,6 @@ The backend requires an OpenWeatherMap API key.
 
 ## 👨‍💻 Developer
 
-Soumyajit Das
+**Soumyajit Das**
 
 GitHub: https://github.com/dsoumyajit688-cyber/weather-app
